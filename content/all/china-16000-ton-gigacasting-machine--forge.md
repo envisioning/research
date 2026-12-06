@@ -10,7 +10,7 @@ trl: 8
 impact: 3
 investment: 4
 image_url: https://media.envisioning.com/image/upload/v1774791703/forge/technologies/c1843fdf-004f-4da9-b774-e5770dab37df-google-gemini-3.1-flash-image-preview-a5t1ik.png
-updated_at: '2026-09-28T17:17:53.650006+00:00'
+updated_at: '2026-12-05T20:58:52.557419+00:00'
 last_reviewed: null
 ---
 

@@ -10,8 +10,8 @@ trl: 9
 impact: 4
 investment: 5
 image_url: https://media.envisioning.com/image/upload/v1765128141/harvest/technologies/vertical-farming-systems-google-gemini-3-pro-image-preview-h0yd7m.jpg
-updated_at: '2026-05-25T12:53:52.153719+00:00'
-last_reviewed: null
+updated_at: '2026-12-05T21:18:34.312226+00:00'
+last_reviewed: '2026-12-05T21:18:32.003+00:00'
 ---
 
 # Vertical Farming Systems
@@ -30,7 +30,10 @@ Commercial vertical farming operations have expanded significantly in recent yea
 
 ## Sources
 
+- [80 Acres Farms shuts down Forest Park facility](https://ajc.com/business/2026/08/80-acres-farms-shuts-down-forest-park-facility) (2026)
+- [Indoor ag firm AeroFarms finds new lifeline with Palm Ventures](https://www.foodnavigator.com/Article/2026/06/12/aerofarms-lifeline-palm-ventures-bet-signals-shift-in-vertical-farming/) (2026)
 - [A novel multilayer cultivation strategy improves light utilization and fruit quality in plant factories for tomato production](https://www.frontiersin.org/articles/10.3389/fhort.2025.1633097) (2025)
 - [Sustainable Edamame production in an artificial light plant factory with improved yield and quality](https://www.nature.com/articles/s41598-025-17131-w) (2025)
 - [Toward Sustainable Agriculture: The Design of Environmentally Friendly, Economical, and Modular Vertical Farming Systems](https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2025.07.043) (2025)
+- [Vertical farming company Plenty files for bankruptcy after raising nearly $1B](https://techcrunch.com/2025/03/24/vertical-farming-company-plenty-files-for-bankruptcy-after-raising-nearly-1b) (2025)
 - [Vertical farming: productivity, environmental impact, and resource use. A review](https://link.springer.com/article/10.1007/s13593-025-01055-w) (2025)

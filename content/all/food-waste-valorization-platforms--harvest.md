@@ -10,8 +10,8 @@ trl: 7
 impact: 5
 investment: 4
 image_url: https://media.envisioning.com/image/upload/v1765128545/harvest/technologies/food-waste-valorization-platforms-google-gemini-3-pro-image-preview-8i7cil.png
-updated_at: '2026-05-25T12:53:52.153719+00:00'
-last_reviewed: null
+updated_at: '2026-12-05T21:17:59.896291+00:00'
+last_reviewed: '2026-12-05T21:17:57.361+00:00'
 ---
 
 # Food Waste Valorization Platforms
@@ -30,8 +30,11 @@ Early commercial deployments of valorization platforms have emerged across multi
 
 ## Sources
 
+- [EU €4 million call opens for food waste prevention and valorisation projects](https://transition-pathways.europa.eu/agri-food/funding-calls/eu4-million-call-opens-food-waste-prevention-and-valorisation-projects) (2026)
 - [High performance sustainable bio-based packaging with tailored end of life and upcycled secondary use (PRESERVE)](https://cordis.europa.eu/project/id/952983) (2026)
 - [Upcycled Food Products Market Valued at $833.7 Million in 2024](http://openpr.com/news/4361729/upcycled-food-products-market-valued-at-833-7-million-in-2024) (2026)
+- [Upcycling enters new phase as startups unlock premium ingredients from food sidestreams](https://www.foodnavigator.com/Article/2026/07/23/food-upcycling-enters-a-new-phase-at-ift-first/) (2026)
+- [Waste to value: Hyfé expands refinery model to extract fibers and bioactives from food side streams](https://agfundernews.com/waste-to-value-hyfe-expands-refinery-model-to-extract-fibers-and-bioactives-from-food-side-streams) (2026)
 - [Enhancing resource efficiency and value addition in food and agricultural by-product processing: a green recycling approach](https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1589807/full) (2025)
 - [From burden to backbone: the regenerative potential of food waste through digital, biological, and technological innovation](https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1675732/full) (2025)
 - [Scaling Food’s Circular Economy](https://upcycledfoods.com/) (2025)
