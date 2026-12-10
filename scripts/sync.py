@@ -100,11 +100,36 @@ def normalize_text(value: Any) -> str:
     return str(value).replace("\r\n", "\n").replace("\r", "\n")
 
 
+DEFAULT_CMS_WORKER_URL = "https://cms.envisioning.workers.dev"
+
+
+def load_d1_relations(worker_url: str, token: str, timeout: int = 60) -> set[str]:
+    """Relations of the CMS groups whose store is D1 (envisioning/core#407).
+
+    The CMS moves from Supabase to the CMS Worker one table group at a time;
+    a flipped group's Postgres tables are frozen. The Worker's GET /v1/groups
+    is the one list of which relations it serves, so this script keeps no
+    copy of it. A failed read fails the run: no silent read of frozen rows.
+    """
+    response = requests.get(
+        f"{worker_url.rstrip('/')}/v1/groups",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        timeout=timeout,
+    )
+    if response.status_code >= 400:
+        raise RuntimeError(f"CMS Worker /v1/groups failed: {response.status_code} {response.text}")
+    groups = response.json().get("groups", [])
+    return {name for g in groups if g.get("store") == "d1" for name in g.get("relations", [])}
+
+
 @dataclass
 class SupabaseClient:
     url: str
     key: str
     timeout: int = 60
+    worker_url: str = DEFAULT_CMS_WORKER_URL
+    worker_token: str | None = None
+    d1_relations: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         self.base_url = f"{self.url.rstrip('/')}/rest/v1"
@@ -113,6 +138,15 @@ class SupabaseClient:
             "Authorization": f"Bearer {self.key}",
             "Accept": "application/json",
         }
+
+    def endpoint(self, table: str) -> tuple[str, dict[str, str]]:
+        """Supabase, or the CMS Worker's PostgREST door for a relation of a group on D1."""
+        if table in self.d1_relations:
+            return (
+                f"{self.worker_url.rstrip('/')}/v1/rest/{table}",
+                {"Authorization": f"Bearer {self.worker_token}", "Accept": "application/json"},
+            )
+        return f"{self.base_url}/{table}", self.headers
 
     def fetch_all(
         self,
@@ -134,9 +168,10 @@ class SupabaseClient:
                 params.update(filters)
             if order:
                 params["order"] = order
+            endpoint, headers = self.endpoint(table)
             response = requests.get(
-                f"{self.base_url}/{table}",
-                headers=self.headers,
+                endpoint,
+                headers=headers,
                 params=params,
                 timeout=self.timeout,
             )
@@ -739,7 +774,14 @@ def main() -> int:
             "Missing Supabase credentials. Set SUPABASE_URL and SUPABASE_KEY (or NEXT_PUBLIC_*_CMS variants)."
         )
 
-    client = SupabaseClient(url=url, key=key)
+    worker_url = os.getenv("CMS_WORKER_URL") or DEFAULT_CMS_WORKER_URL
+    worker_token = os.getenv("CMS_WORKER_TOKEN")
+    if not worker_token:
+        raise RuntimeError(
+            "Missing CMS_WORKER_TOKEN: CMS groups on D1 are read through the CMS Worker (envisioning/core#407)."
+        )
+    d1_relations = frozenset(load_d1_relations(worker_url, worker_token))
+    client = SupabaseClient(url=url, key=key, worker_url=worker_url, worker_token=worker_token, d1_relations=d1_relations)
     raw = fetch_data(client, hub_slug=args.hub)
     techs, hubs = build_enriched(raw)
     snapshot_ts = snapshot_timestamp(raw)
