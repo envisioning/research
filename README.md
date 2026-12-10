@@ -16,9 +16,9 @@ The goal is simple: make high-quality technology research easy to browse, reuse,
 
 ## License
 
-This dataset is published under the MIT License.
+The data (`content/`, `indexes/`, `docs/`) is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may republish, remix and build on it, also commercially, if you credit it as "Envisioning, envisioning.com" and link to https://www.envisioning.com/research. How the entries are kept current: https://www.envisioning.com/research/method.
 
-If you are republishing, remixing, or deriving from this dataset, please include attribution to Envisioning and link back to this repository.
+The scripts in `scripts/` are MIT licensed (`LICENSE-CODE`).
 
 ## What This Repository Contains
 
