@@ -41,6 +41,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          CMS_WORKER_TOKEN: ${{ secrets.CMS_WORKER_TOKEN }}
         run: |
           python scripts/sync.py --full \
             --max-delete-ratio "${{ inputs.max_delete_ratio || '0.02' }}" \

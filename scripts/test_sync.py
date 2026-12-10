@@ -166,5 +166,23 @@ class SyncTests(unittest.TestCase):
             self.assertEqual(stale, {gone, gone_by_hub})
 
 
+
+class WorkerRoutingTests(unittest.TestCase):
+    def test_relations_of_a_d1_group_go_to_the_worker(self):
+        client = sync.SupabaseClient(
+            url="https://pg.example/",
+            key="anon",
+            worker_url="https://cms.example/",
+            worker_token="tok",
+            d1_relations=frozenset({"technology_signal_links"}),
+        )
+        url, headers = client.endpoint("technology_signal_links")
+        self.assertEqual(url, "https://cms.example/v1/rest/technology_signal_links")
+        self.assertEqual(headers["Authorization"], "Bearer tok")
+        self.assertNotIn("apikey", headers)
+        url, headers = client.endpoint("technologies")
+        self.assertEqual(url, "https://pg.example/rest/v1/technologies")
+        self.assertEqual(headers["apikey"], "anon")
+
 if __name__ == "__main__":
     unittest.main()
